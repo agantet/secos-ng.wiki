@@ -33,7 +33,7 @@ dès le `tp0`.
  squelette de code et l'environnement nécessaire pour créer un noyau incluant
  de plus en plus de fonctionnalités bas niveau :
 
-* [`tp0`](./tp0/README.md) : Démarrage
+* [`tp0`](../tp0/README.md) : Démarrage
 * [`tp1`](./tp1/README.md) : Segmentation
 * [`tp2`](./tp2/README.md) : Interruptions et exceptions
 * [`tp3`](./tp3/README.md) : Niveau de privilèges
