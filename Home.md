@@ -24,3 +24,13 @@ Pour plus de documentation sur l'assembleur en ligne GCC :
 
 Il peut également être utile de savoir utiliser les outils suivants :
 `objdump`, `readelf`.
+
+## Dépendences et installation
+
+L'environnement de déploiement s'appuyant sur QEMU, il est nécessaire
+d'installer les paquets suivants :
+
+```bash
+bash$ sudo apt-get install qemu-system-x86 qemu-kvm gcc-multilib make git
+bash$ git clone https://github.com/agantet/secos-ng
+```
