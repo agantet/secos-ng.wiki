@@ -1,3 +1,8 @@
+## Vue d'ensemble
+
+TODO schéma
+
+
 ## Arborescence
 
 Le code de SECOS est organisé de la façon suivante :
