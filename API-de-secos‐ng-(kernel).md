@@ -4,6 +4,8 @@
 
 ## API Types génériques
 
+## Symboles globaux
+
 ## API affichage de logs (debug + string)
 
 ## API Démarrage
