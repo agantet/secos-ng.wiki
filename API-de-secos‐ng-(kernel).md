@@ -35,8 +35,9 @@ Fonction utiles :
 
 Fichiers source :
 
-* [include/start.h](include/start.h)
-* [core/start.c](core/start.c)
+* [include/start.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/start.h)
+* [core/start.c](https://github.com/agantet/secos-ng/blob/main/kernel/core/start.c)
+* [core/entry.s](https://github.com/agantet/secos-ng/blob/main/kernel/core/entry.s)
 
 | Fonction     | Description |
 |----------|-------------|
@@ -50,7 +51,7 @@ Fichiers source :
 
 Fichier source :
 
-* [include/gpr.h](include/gpr.h)
+* [include/gpr.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/gpr.h)
 
 
 | Constantes    | Description |
@@ -86,7 +87,7 @@ Fichier source :
 
 Fichier source :
 
-* [include/cr.h](include/cr.h)
+* [include/cr.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/cr.h)
 
 
 | Constante     | Description |
@@ -122,11 +123,11 @@ Fichier source :
 
 Fichiers source :
 
-* [include/asm.h](include/asm.h)
-* [include/intr.h](include/intr.h)
-* [core/idt.s](core/idt.s)
-* [core/intr.c](core/intr.c)
-* [core/excp.c](core/excp.c)
+* [include/asm.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/asm.h)
+* [include/intr.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/intr.h)
+* [core/idt.s](https://github.com/agantet/secos-ng/blob/main/kernel/core/idt.s)
+* [core/intr.c](https://github.com/agantet/secos-ng/blob/main/kernel/core/intr.c)
+* [core/excp.c](https://github.com/agantet/secos-ng/blob/main/kernel/core/excp.c)
 
 | Constante     | Description |
 |----------|-------------|
@@ -177,15 +178,164 @@ Fichiers source :
 
 ## API Segmentation
 
+Fichiers source :
+
+* [include/segmem.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/segmem.h)
+
+
+| Constante     | Description |
+|----------|-------------|
+| `SEG_SEL_GDT`  | Valeur du flag de sélecteur indiquant que la table est globale (G) |
+| `SEG_SEL_LDT`  | Valeur du flage de sélecteur indiquant que la table est locale (L) |
+| `SEG_SEL_KRN`  | Valeur du flage de sélecteur indiquant que le RPL est ring 0 (kernel) |
+| `SEG_SEL_USR`  | Valeur du flage de sélecteur indiquant que le RPL est ring 3 (user) |
+|`SEG_DESC_DATA_R`, `SEG_DESC_DATA_RA`, `SEG_DESC_DATA_RW`, `SEG_DESC_DATA_RWA`, `SEG_DESC_DATA_ER`, `SEG_DESC_DATA_ERA`, `SEG_DESC_DATA_ERW`, `SEG_DESC_DATA_ERWA`, `SEG_DESC_CODE_X`, `SEG_DESC_CODE_XA`, `SEG_DESC_CODE_XR`, `SEG_DESC_CODE_XRA`, `SEG_DESC_CODE_CX`, `SEG_DESC_CODE_CXA`, `SEG_DESC_CODE_CXR`, `SEG_DESC_CODE_CXRA`, `SEG_DESC_SYS_TSS_AVL_16`, `SEG_DESC_SYS_LDT`, `SEG_DESC_SYS_TSS_BUSY_16`, `SEG_DESC_SYS_CALL_GATE_16`, `SEG_DESC_SYS_TASK_GATE`, `SEG_DESC_SYS_INTR_GATE_16`, `SEG_DESC_SYS_TRAP_GATE_16`, `SEG_DESC_SYS_TSS_AVL_32`, `SEG_DESC_SYS_TSS_BUSY_32`, `SEG_DESC_SYS_CALL_GATE_32`, `SEG_DESC_SYS_INTR_GATE_32`, `SEG_DESC_SYS_TRAP_GATE_32`, `SEG_DESC_SYS_LDT_64`, `SEG_DESC_SYS_TSS_AVL_64`, `SEG_DESC_SYS_TSS_BUSY_64`, `SEG_DESC_SYS_CALL_GATE_64`, `SEG_DESC_SYS_INTR_GATE_64`, `SEG_DESC_SYS_TRAP_GATE_64` | Valeur de type de descripteur de segment |
+
+| Type     | Description |
+|----------|-------------| 
+|`dt_reg_t`| Structure décrivant le format d'un registre de table (GDTR ou LDTR) |
+|`seg_sel_t`| Union entre un raw16_t et une structure décrivant le format d'un registre sélecteur de segment |
+|`seg_desc_t`| Union entre un raw64_t et une structure décrivant le format d'un descripteur de segment |
+|`gdt_reg_t`| Structure décrivant le format du registre de table GDTR |
+|`ldt_reg_t`| Structure décrivant le format du registre de table GDTR |
+|`tss_t`| Structure décrivant le format d'un task_state_segment_stack |
+|`tss_stack_t`| Structure décrivant le format d'un task_state_segment_stack |
+|`tss_maps_t`| Structure décrivant le format d'un task_state_segment_maps |
+|`tss_trap_t` | Structure décrivant le format d'un task_state_segment_trap |
+|`tss_t`| Structure décrivant le format d'un TSS |
+
+
+
+| Fonction     | Description |
+|----------|-------------|
+|`dt_seg_sel(idx,ti,rpl)`| Construit et retourne la valeur (raw32_t), dans un format de sélecteur de segment, basée sur l'index `idx`, le type de table `ti` et le RPL `rpl` souhaité |
+|`gdt_seg_sel(idx,rpl)`| Construit et retourne la valeur (raw32_t), dans un format de sélecteur de segment, basée sur l'index `idx`, le type de table forcé à GDT et le RPL `rpl` souhaité |
+|`gdt_krn_seg_sel(idx)`| Construit et retourne la valeur (raw32_t), dans un format de sélecteur de segment, basée sur l'index `idx`, le type de table forcé à GDT et le RPL `rpl` à 0 |
+|`gdt_usr_seg_sel(idx)`| Construit et retourne la valeur (raw32_t), dans un format de sélecteur de segment, basée sur l'index `idx`, le type de table forcé à GDT et le RPL `rpl` à 3 |
+|`ldt_seg_sel(idx,rpl)`| Construit et retourne la valeur (raw32_t), dans un format de sélecteur de segment, basée sur l'index `idx`, le type de table forcé à LDT et le RPL `rpl` souhaité |
+|`get_seg_sel(_reg_)`| Retourne la valeur courante du registre `_reg_` |
+|`get_gdtr(aLocation)`| Retourne la valeur courante du registre GDTR dans l'adresse `aLocation` |
+|`get_ldtr(aLocation)`| Retourne la valeur courante du registre LDTR dans l'adresse `aLocation` |
+|`get_tr(aLocation)`| Retourne la valeur courante du registre TR dans l'adresse `aLocation` |
+|`get_ss() `| Retourne la valeur courante du sélecteur ss |
+|`get_ds() `| Retourne la valeur courante du sélecteur ds |
+|`get_es() `| Retourne la valeur courante du sélecteur es |
+|`get_fs() `| Retourne la valeur courante du sélecteur fs |
+|`get_gs() `| Retourne la valeur courante du sélecteur gs |
+|`set_seg_sel(_sel_,_reg_)`| Charge le sélecteur `_reg_` avec la valeur `_sel_`  |
+|`set_ss(v)`| Charge le sélecteur courant ss avec la valeur `v` |
+|`set_ds(v)`| Charge le sélecteur courant ds avec la valeur `v` |
+|`set_es(v)`| Charge le sélecteur courant es avec la valeur `v` |
+|`set_fs(v)`| Charge le sélecteur courant fs avec la valeur `v` |
+|`set_gs(v)`| Charge le sélecteur courant gs avec la valeur `v` |
+|`set_gdtr(val)`| Charge le registre courant GDTR avec la valeur `val` |
+|`set_ldtr(val)`| Charge le registre courant LDTR avec la valeur `val` |
+|`set_tr(val)`| Charge le registre courant TR avec la valeur `val` |
+|`farjump(_fptr)`| Charge le registre EIP courant à l'adresse `_fptr` |
+|`set_cs(_cs) `| Charge le sélecteur courant gs avec la valeur `_cs`  (via farjump surplace) |
+|`set_cs_eip(_cs,_eip) `| Charge le registre EIP et le sélecteur CS avec les valeurs `_cs` et `_eip` |
+
+
+
 ## API Pagination
+
+Fichiers source :
+
+* [include/pagemem.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/pagemem.h)
+
+
+
+| Constante     | Description |
+|----------|-------------|
+|`PDE32_PER_PD`| Nombre d'entrées max dans un PGD  |
+|`PTE32_PER_PT`| Nombre d'entrées max dans une PTB  |
+|`PG_4K_SHIFT` ou `PAGE_SHIFT ` | Nombre de bits codant une page de 4k |
+|`PG_4M_SHIFT`| Nombre de bits codant une page de 4M |
+|`PG_4K_SIZE` ou `PAGE_SIZE `| Taille d'une page de 4k |
+|`PG_4M_SIZE`| Taille d'une page de 4M |
+|`PG_PS_BIT`, `PG_LPAT_BIT`| Position des attributs (page 4M) |
+|`PG_PS`, `PG_LPAT` | Valeur des masques pour les attributs (page 4M) |
+|`PG_P_BIT`, `PG_RW_BIT`, `PG_LVL_BIT`, `PG_PWT_BIT`, `PG_PCD_BIT`, `PG_ACC_BIT`, `PG_DRT_BIT`, `PG_PAT_BIT`, `PG_GLB_BIT` | Position des attributs (page 4M) |
+|`PG_P`, `PG_RO`, `PG_RW`, `PG_KRN`, `PG_USR`, `PG_PWT`, `PG_PCD`, `PG_ACC`, `PG_DRT`, `PG_PAT`, `PG_GLB`| Valeur des masques pour les attributs (page 4M) |
+
+| Type     | Description |
+|----------|-------------|
+|`pde32_t`| Union entre un raw32_t, une structure décrivant le format d'une entrée pour page de 4k, ou une structure décrivant le format d'une entrée pour page de 4M |
+|`pte32_t`| Union entre un raw32_t et la liste des champs du format d'une page table entry |
+
+
+Soit addr une adresse virtuelle décomposable en (d,t,p) avec :
+
+* d : Offset dans le PGD (entrée 4k)
+* t : Offset dans la PTB
+* p : Offset dans la page physique
+
+| Fonction     | Description |
+|----------|-------------|
+|`pd32_get_idx(addr)`| Retourne la valeur de l'index (d) correspondant à l'adresse virtuelle `addr` dans le PGD|
+|`pt32_get_idx(addr)`| Retourne la valeur de l'index (p) correspondant à l'adresse virtuelle `addr` dans la PTB|
+|`pg_4K_get_offset(addr)`| Retourne l'offset de `addr` dans la page (p)|
+|`pg_4K_get_nr(addr)` et `page_get_nr(addr)`| Retourne le numéro de la page associée à l'adresse `addr` (d|t) |
+|`pg_4K_get_addr(bits)` et `page_get_addr(bits)`| Retourne l'adresse virtuelle correspondant à `bits` (d|t) |
+|`pg_4K_align(addr)` et `page_align(addr)`| Retourne l'adresse `addr` alignée sur 4k |
+|`pg_4K_align_next(addr)` et `page_align_next(addr)`| Retourne l'adresse `addr` alignée sur la prochaine page de 4k |
+|`pg_4K_is_aligned(addr)` et `page_is_aligned(addr)`| Retourne non nul si l'adresse `addr` est alignée sur 4k |
+
+Soit addr une adresse virtuelle décomposable en (d,p) avec :
+
+* d : Offset dans le PGD (entrée 4M)
+* p : Offset dans la page physique
+
+| Fonction     | Description |
+|----------|-------------|
+|`pg_4M_get_offset(addr)`| Retourne l'offset de `addr` dans la page (p)|
+|`pg_4M_get_nr(addr)`|  Retourne le numéro de la page associée à l'adresse `addr` (d)|
+|`pg_4M_get_addr(bits)`|  Retourne l'adresse virtuelle correspondant à `bits` (d) |
+|`pg_4M_align(addr)`| Retourne l'adresse `addr` alignée sur 4M |
+|`pg_4M_align_next(addr)`| Retourne l'adresse `addr` alignée sur la prochaine page de 4M |
+|`pg_4M_is_aligned(addr)`| Retourne non nul si l'adresse `addr` est alignée sur 4M |
+
+
+| Fonction     | Description |
+|----------|-------------|
+|`pg_present(_e_)`| Retourne non nul si l'entrée est présente |
+|`pg_readable(_e_)`| Retourne non nul si l'entrée est présente |
+|`pg_writable(_e_)`| Retourne non nul si l'entrée est inscriptible |
+|`pg_large(_e_)`| Retourne non nul si l'entrée de type page de 4M |
+|`pg_set_zero(_e_)`| Met l'entrée d'adresse `_e_` à 0 (tout champ) |
+|`pg_set_entry(_e_,_attr_,_pfn_)`| Charge l'entrée d'adresse `_e_` avec les attributs `_attr`, PG_P et l'adresse de PTB `addr` |
+|`pg_set_large_entry(_e_,_attr_,_pfn_)`|  Charge l'entrée d'adresse `_e_` avec les attributs `_attr`, PG_P, PG_PS et l'adresse de page `addr` |
+|`__clear_page(_d)`| Met le contenu de l'adresse `_d` à zéro sur une taille de PAGE_SIZE |
+|`__copy_page(_d,_s)`| Copie la page à l'adresse `_s` dans la page à l'adresse `_d` (taille PAGE_SIZE) |
 
 ## API affichage de logs (debug + string)
 
+Fichiers source :
+
+* [include/string.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/string.h)
+* [include/print.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/print.h)
+* [include/debug.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/debug.h)
+* [core/print.c](https://github.com/agantet/secos-ng/blob/main/kernel/core/print.c)
+
+
+Fonctionnalités principales :
+
+| Fonction     | Description |
+|----------|-------------|
+|`memset(void *dst, uint8_t c, size_t size)`| Charge un buffer commençant à `dst` et de taille `size` avec la valeur `c` (rep stosl) |
+|`memcpy(void *dst, void *src, size_t size)`| Effectue une copie mot par mot, de taille `size`, de `src` dans `dst` (rep movsl) |
+|`strchr(char *str, size_t len, char c)`| Recherche et retourne la position de la première occurence du charactère `c` dans la chaine `str` de longueur `len` |
+|`strlen(char *str)`| Retourne la longueur de la chaine de caractère `str` (jusqu'au premier 0x00 rencontré) |
+|`printf(const char*, ... )`| Envoie la chaine de caractère `format` (paramètres optionnels) sur stdout |
+|`debug(format, ...)`| Envoie la chaine de caractère `format` (paramètres optionnels) sur stdout |
+|`stack_trace(offset_t)`| Envoie une chaine de caractère comprenant les informations de la pile depuis la valeur `from` comme EBP sur stdout |
+|`panic(const char* format, ... )`| Désactive les interruptions, envoie la chaine de caractère `format` sur stdout, flush l'UART et exécute l'instruction HLT en boucle infinie (plantage)  |
+
 ## Autre 
 
-* gestion des I/O
-* gestion du PIC
-* gestion de l'UART
+* gestion des I/O : [include/io.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/io.h)
+* gestion du PIC : [include/pic.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/pic.h) [core/pic.c](https://github.com/agantet/secos-ng/blob/main/kernel/core/pic.c)
+* gestion de l'UART : [include/uart.h](https://github.com/agantet/secos-ng/blob/main/kernel/include/uart.h) [core/uart.c](https://github.com/agantet/secos-ng/blob/main/kernel/core/uart.c)
 
 
 
