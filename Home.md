@@ -1,8 +1,5 @@
-Bienvenue sur le wiki de secos-ng !
+Bienvenue sur le wiki de secos-ng, qui a pour objectif de détailler :
 
-## Introduction
-
-Ce wiki a pour objectif de détailler :
 * La philosophie et l'[architecture du projet](Architecture) secos-ng
 * [Les fonctionnalités noyau déjà fournies (API kernel)](./API)
 * La [chaîne d'outillage](./Tooling) permettant de compiler une version de noyau pour chaque TP, de faire s'exécuter ce noyau dans un émulateur (QEMU) et de profiter de moyen de debogages que cet émulateur fournit (monitor, serveur GDB)
