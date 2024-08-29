@@ -55,6 +55,8 @@ non-exécutables, etc.).
   y répondre peut à nouveau servir dans la suite des TP, voire pour le TP
   exam.**
 
+## Ressources
+
 [Commencer à développer ->](https://github.com/agantet/secos-ng/tree/main/tp0)
 
 [Découvrir l'API ->](./API)
