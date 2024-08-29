@@ -1,4 +1,4 @@
-Bienvenue sur le wiki de secos-ng, qui a pour objectif de détailler :
+Bienvenue sur le wiki de [secos-ng](https://github.com/agantet/secos-ng), qui a pour objectif de détailler :
 
 * La philosophie et l'[architecture du projet](Architecture) secos-ng
 * [Les fonctionnalités noyau déjà fournies (API kernel)](./API)
