@@ -1,3 +1,14 @@
+## Dépendences et installation
+
+L'environnement de déploiement s'appuyant sur QEMU, il est nécessaire
+d'installer les paquets suivants :
+
+```bash
+bash$ sudo apt-get install qemu-system-x86 qemu-kvm gcc-multilib make git
+bash$ git clone https://github.com/agantet/secos-ng
+```
+
+
 ## Makefiles et répertoire "utils"
 
 Au sein d'un répertoire TP, les Makefiles ont le format suivant :
