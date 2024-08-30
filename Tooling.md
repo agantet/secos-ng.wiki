@@ -23,10 +23,10 @@ En particulier :
 
 * `tp.o` est l'objet correspondant aux développements à réaliser dans `tp.c`,
   implémentant notamment la fonction `tp()`
-* `utils/config.mk` est un fichier décrivant un ensemble de paramètres de
+* [`utils/config.mk`](https://github.com/agantet/secos-ng/blob/main/utils/config.mk) est un fichier décrivant un ensemble de paramètres de
   configuration relatifs au linkage, à l'assemblage, à la compilation et au
   lancement (avec ou sans debug) du noyau.
-* `utils/rules.mk` est le fichier définissant l'ensemble des directives supportées : 
+* [`utils/rules.mk`](https://github.com/agantet/secos-ng/blob/main/utils/rules.mk) est le fichier définissant l'ensemble des directives supportées : 
 
 |Directive | Description |
 |-|-|
@@ -43,8 +43,13 @@ configuration par défaut et l'utilisation de ces directives.
 
 ### Principe
 
-![secos-ng-compil](./img/secos-ng-compil.png)
+La directive `make all` se base sur les outils gcc, as et ld pour assembler,
+linker et compiler, depuis du code source C/ASM, un binaire unique contenant
+l'ensemble du code du système d'exploitation de secos-ng (noyau et
+éventuelles applications) :
 
+![secos-ng-compil](./img/secos-ng-compil.png)
+Notamment, les objets et binaires suivants sont créés à la compilation :
 
 ```
 kernel/entry.o 
@@ -60,27 +65,34 @@ tpX/tp.o
 tpX/kernel.elf
 ```
 
+L'intérêt de ces outils est qu'ils possèdent les options adéquates pour
+produire un ELF dont les sections sont "personnalisées" pour répondre au
+binaire attendu : un binaire démarrable par un bootloader comme Grub. Les
+sections ci-dessous résument les options utilisées par défaut, définies dans
+[`utils/config.mk`](https://github.com/agantet/secos-ng/blob/main/utils/config.mk).
+
 
 ### Options de compilation
 
 | Option par défaut | Signification |
 |-|-|
-|`-m32 -g -fno-pic`| |
-|`-Wall -W -Werror`| |
-|`-pipe -nostdlib -nostdinc -ffreestanding -fms-extensions -fno-stack-protector`| |
-|`-mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-ssse3 -mno-sse4.1 -mno-sse4.2 -mno-sse4 -mno-avx -mno-avx2 -mno-aes -mno-pclmul -mno-fsgsbase -mno-rdrnd -mno-f16c -mno-fma -mno-sse4a -mno-fma4 -mno-xop -mno-lwp -mno-3dnow -mno-popcnt -mno-abm -mno-bmi -mno-bmi2 -mno-lzcnt -mno-tbm`| |
+|`-m32` | Force à produire un binaire pour l'architecture x86 32 bits |
+| `-g` | Force à produire un binaire avec les symboles de debug |
+| `-fno-pic`| Désactive la fonctionnalité de génération de "position-independent code", à proscrire pour secos-ng |
+|`-Wall -W -Werror`| Définit le niveau de logs de warning |
+|` -nostdlib -nostdinc -ffreestanding -fms-extensions -fno-stack-protector` | Force GCC à ne PAS utiliser les librairies standard linux (cela n'aurait aucun sens, on est en train de compiler un noyau avec des propres libs :) |
+|`-pipe`| Force à utiliser des pipes plutôt que des fichiers temporaires lors de la compilation |
+|`-mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-ssse3 -mno-sse4.1 -mno-sse4.2 -mno-sse4 -mno-avx -mno-avx2 -mno-aes -mno-pclmul -mno-fsgsbase -mno-rdrnd -mno-f16c -mno-fma -mno-sse4a -mno-fma4 -mno-xop -mno-lwp -mno-3dnow -mno-popcnt -mno-abm -mno-bmi -mno-bmi2 -mno-lzcnt -mno-tbm`| Restreint l'ensemble d'instructions x86 32bits à celui sans extension |
 
 ### Options de linkage
 
 | Option par défaut | Signification |
 |-|-|
-|`-melf_i386`| |
-|`--warn-common --no-check-sections -n`| |
-|`--gc-sections -T $(LDSCRIPT)` | |
-
-
-
-
+|`-melf_i386`| Définit le format de sortie (ELF, x86, 32 bits) |
+|`--warn-common` | Définit le niveau de warnings (common) |
+| `--no-check-sections` | Désactive le check des sections usuelles d'un ELF |
+| `-n`| Désactive l'alignement des sections sur une page et le linkage vers des bibliothèques partagées |
+|`--gc-sections -T $(LDSCRIPT)` | Specifie le script de linkage à utiliser ([`/util/linker.lds`](https://github.com/agantet/secos-ng/blob/main/utils/linker.lds) dans notre cas) |
 
 
 
@@ -131,15 +143,17 @@ port série sur stdio.
 
 Pour quitter QEMU en mode monitor : **q**.  
 
-### Options par défaut
+### Options QEMU
 
-QEMU := $(shell which qemu-system-i386)
-#QEMU := $(shell which kvm)
-QFDA := -drive media=disk,format=raw,if=floppy,file=../utils/grub.floppy
-QHDD := -drive media=disk,format=raw,if=ide,index=0,file=fat:rw:.
-QSRL := -serial mon:stdio
-QDBG := -d int,pcall,cpu_reset,unimp,guest_errors
-QOPT := $(QFDA) $(QHDD) $(QSRL) -boot a -nographic -cpu host
+| Option par défaut | Signification |
+|-|-|
+|`-boot a` | Démarrer sur un disque floppy |
+|`-drive media=disk,format=raw,if=floppy,file=../utils/grub.floppy`|Définition du disque Floppy|
+|`-nographic` | Désactive le support graphique (gestion de l'écran non supportée par secos-ng) |
+|`-cpu host` | Définit le modèle de CPU (émulé par QEMU) à utiliser |
+|`-drive media=disk,format=raw,if=ide,index=0,file=fat:rw:.`| Définition du disque dur |
+|`-serial mon:stdio` | Redirige le port série sur un device de l'hôte (terminal, stdio) |
+|`-d int,pcall,cpu_reset,unimp,guest_errors` | Active les logs (pour certains items) |
 
 ### Exemple d'utilisation
 
@@ -151,8 +165,6 @@ vvfat . chs 1024,16,63
 secos-a241db6-59e4545 (c) Airbus
 kernel mem [0x302010 - 0x303820]
 ```
-
-
 
 Pour accéder au "monitor" de QEMU, utiliser la séquence **\<ctrl-a\>**
 puis **\<c\>** puis **\<enter\>**. Cela va afficher :
