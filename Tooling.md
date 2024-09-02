@@ -125,10 +125,10 @@ se trouve dans le répertoire de TP courant.
 QEMU va alors démarrer une VM équipée d'un processeur x86 32 bits et de 128MB
 de RAM. Au lancement, le terminal courant va être utilisé par le mode monitor
 de QEMU et va afficher des messages de logs. Pour quitter (et stopper la VM),
-utiliser la séquence **\<ctrl-a\> \<x\>**.
+utiliser la séquence  `\<ctrl-a\> \<x\>`.
 
-Pour accéder au "monitor" de QEMU, utiliser la séquence **\<ctrl-a\>**
-puis **\<c\>** puis **\<enter\>**. Cela va afficher :
+Pour accéder au "monitor" de QEMU, utiliser la séquence `\<ctrl-a\>` 
+puis `\<c\>` puis `\<enter\>`. Cela va afficher :
 
 ```bash
 QEMU 2.xx.yy monitor - type 'help' for more information
@@ -138,10 +138,10 @@ QEMU 2.xx.yy monitor - type 'help' for more information
 Par défaut, le port série de la VM est redirigé dans votre terminal(stdio). La
 VM ne dispose pas d'affichage graphique. Pour rebasculer dans l'affichage des
 logs envoyées sur le port série, tapez de nouveau la
-séquence **\<ctrl-a\> \<c\> \<enter\>**. Le monitor est multiplexé avec le
+séquence `\<ctrl-a\> \<c\> \<enter\>`. Le monitor est multiplexé avec le
 port série sur stdio.
 
-Pour quitter QEMU en mode monitor : **q**.  
+Pour quitter QEMU en mode monitor : `q`.  
 
 ### Options QEMU
 
@@ -166,8 +166,8 @@ secos-a241db6-59e4545 (c) Airbus
 kernel mem [0x302010 - 0x303820]
 ```
 
-Pour accéder au "monitor" de QEMU, utiliser la séquence **\<ctrl-a\>**
-puis **\<c\>** puis **\<enter\>**. Cela va afficher :
+Pour accéder au "monitor" de QEMU, utiliser la séquence `\<ctrl-a\>`
+puis `\<c\>` puis `\<enter\>`. Cela va afficher :
 
 ```bash
 QEMU 2.xx.yy monitor - type 'help' for more information
@@ -177,10 +177,10 @@ QEMU 2.xx.yy monitor - type 'help' for more information
 Par défaut, le port série de la VM est redirigé dans votre terminal(stdio). La
 VM ne dispose pas d'affichage graphique. Pour rebasculer dans l'affichage des
 logs envoyées sur le port série, tapez de nouveau la
-séquence **\<ctrl-a\> \<c\> \<enter\>**. Le monitor est multiplexé avec le
+séquence `\<ctrl-a\> \<c\> \<enter\>`. Le monitor est multiplexé avec le
 port série sur stdio.
 
-Pour quitter QEMU en mode monitor : **q**.
+Pour quitter QEMU en mode monitor : `q`.
 
 ## Exécution en mode debug (make debug)
 
@@ -218,9 +218,9 @@ Le noyau est toujours compilé avec les symboles de debug, mais il est
 recommandé de mettre des breakpoints à des adresses d'instructions précises
 surtout lors de l'utilisation de l'assembleur "in-line".
 
-Désassembler le binaire "kernel.elf" pour retrouver les adresses des
+Désassembler le binaire `kernel.elf` pour retrouver les adresses des
 instructions sur lequelles installer des breakpoints, soit depuis GDB
-("disassemble") soit à l'aide votre désassembleur préféré. Par exemple :
+(`disassemble`) soit à l'aide votre désassembleur préféré. Par exemple :
 
 ```bash
 (gdb) disassemble tp
@@ -239,14 +239,14 @@ End of assembler dump.
 (gdb) b *tp+25
 ```
 
-Pour quitter GDB, éviter de taper "q", car cela terminerait la session GDB et
+Pour quitter GDB, éviter de taper `q`, car cela terminerait la session GDB et
 tuerait QEMU. Il est préférable de se détacher à l'aide de la
-commande "detach" et ensuite de quitter gdb avec <ctrl-d>, afin de permettre
+commande "detach" et ensuite de quitter gdb avec `<ctrl-d>`, afin de permettre
 à QEMU de continuer son exécution et de décider ou non de l'arrêter par la
-suite: <ctrl-a> <x>.
+suite: `<ctrl-a> <x>`.
 
 il est également possible de créer des petits scripts GDB lancés
-automatiquement grâce à l'option '-x' sur la ligne de commande de GDB.
+automatiquement grâce à l'option `-x` sur la ligne de commande de GDB.
 
 ```bash
 $ cat gdbrc
@@ -268,15 +268,14 @@ Breakpoint 1, tp () at tp.c:98
 ```
 
 GBB se connecte tout seul à QEMU, automatise l'affichage de l'instruction
-courante à chaque évènement, installe un breakpoint sur la fonction "tp" et
+courante à chaque évènement, installe un breakpoint sur la fonction `tp()` et
 dit à QEMU de continuer son exécution.
 
-Dès qu'on atteint "tp", GDB nous affiche l'instruction courante et nous donne
+Dès qu'on atteint `tp()`, GDB nous affiche l'instruction courante et nous donne
 la main.
 
 Le contrôle du Monitor de QEMU est toujours possible malgré la connexion GDB.
-Dans le terminal de QEMU, il est toujours possible de taper <ctrl-a> <c>
-<enter>:
+Dans le terminal de QEMU, il est toujours possible de taper `<ctrl-a> <c> <enter>`:
 
 ```bash
 QEMU 2.10.1 monitor - type 'help' for more information
