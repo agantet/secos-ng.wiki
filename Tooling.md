@@ -127,8 +127,8 @@ de RAM. Au lancement, le terminal courant va être utilisé par le mode monitor
 de QEMU et va afficher des messages de logs. Pour quitter (et stopper la VM),
 utiliser la séquence  `ctrl-a x`.
 
-Pour accéder au "monitor" de QEMU, utiliser la séquence `\<ctrl-a\>` 
-puis `\<c\>` puis `\<enter\>`. Cela va afficher :
+Pour accéder au "monitor" de QEMU, utiliser la séquence `ctrl-a` 
+puis `c` puis `enter`. Cela va afficher :
 
 ```bash
 QEMU 2.xx.yy monitor - type 'help' for more information
@@ -138,7 +138,7 @@ QEMU 2.xx.yy monitor - type 'help' for more information
 Par défaut, le port série de la VM est redirigé dans votre terminal(stdio). La
 VM ne dispose pas d'affichage graphique. Pour rebasculer dans l'affichage des
 logs envoyées sur le port série, tapez de nouveau la
-séquence `\<ctrl-a\> \<c\> \<enter\>`. Le monitor est multiplexé avec le
+séquence `ctrl-a c enter`. Le monitor est multiplexé avec le
 port série sur stdio.
 
 Pour quitter QEMU en mode monitor : `q`.  
@@ -166,8 +166,8 @@ secos-a241db6-59e4545 (c) Airbus
 kernel mem [0x302010 - 0x303820]
 ```
 
-Pour accéder au "monitor" de QEMU, utiliser la séquence `\<ctrl-a\>`
-puis `\<c\>` puis `\<enter\>`. Cela va afficher :
+Pour accéder au "monitor" de QEMU, utiliser la séquence `ctrl-a`
+puis `c` puis `enter`. Cela va afficher :
 
 ```bash
 QEMU 2.xx.yy monitor - type 'help' for more information
@@ -177,7 +177,7 @@ QEMU 2.xx.yy monitor - type 'help' for more information
 Par défaut, le port série de la VM est redirigé dans votre terminal(stdio). La
 VM ne dispose pas d'affichage graphique. Pour rebasculer dans l'affichage des
 logs envoyées sur le port série, tapez de nouveau la
-séquence `\<ctrl-a\> \<c\> \<enter\>`. Le monitor est multiplexé avec le
+séquence `ctrl-a c enter`. Le monitor est multiplexé avec le
 port série sur stdio.
 
 Pour quitter QEMU en mode monitor : `q`.
