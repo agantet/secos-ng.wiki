@@ -56,8 +56,8 @@ Fichier source :
 
 | Constantes    | Description |
 |----------|-------------|
-|  `EFLAGS_CF_BIT`, `EFLAGS_PF_BIT`, `EFLAGS_AF_BIT`, `EFLAGS_ZF_BIT`, `EFLAGS_SF_BIT`, `EFLAGS_TF_BIT`, `EFLAGS_IF_BIT`, `EFLAGS_DF_BIT`, `EFLAGS_OF_BIT`, `EFLAGS_VM_BIT`, `EFLAGS_VIF_BIT`, `EFLAGS_VIP_BIT` | Position des flags dans le registre EFLAGS |
-|  `EFLAGS_CF`, `EFLAGS_PF`, `EFLAGS_AF`, `EFLAGS_ZF`, `EFLAGS_SF`, `EFLAGS_TF`, `EFLAGS_IF`, `EFLAGS_DF`, `EFLAGS_OF`, `EFLAGS_VM`, `EFLAGS_VIF`, `EFLAGS_VIP` | Valeurs masque des flags dans le registre EFLAGS |
+|  `EFLAGS_CF_BIT`, `EFLAGS_PF_BIT`, `EFLAGS_AF_BIT`, `EFLAGS_ZF_BIT`, `EFLAGS_SF_BIT`, `EFLAGS_TF_BIT`, `EFLAGS_IF_BIT`, `EFLAGS_DF_BIT`, `EFLAGS_OF_BIT`, `EFLAGS_VIF_BIT`, `EFLAGS_VIP_BIT` | Position des flags dans le registre EFLAGS |
+|  `EFLAGS_CF`, `EFLAGS_PF`, `EFLAGS_AF`, `EFLAGS_ZF`, `EFLAGS_SF`, `EFLAGS_TF`, `EFLAGS_IF`, `EFLAGS_DF`, `EFLAGS_OF`, `EFLAGS_VIF`, `EFLAGS_VIP` | Valeurs masque des flags dans le registre EFLAGS |
 
 | Type     | Description |
 |----------|-------------|
