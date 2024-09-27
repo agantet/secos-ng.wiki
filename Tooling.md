@@ -125,7 +125,7 @@ se trouve dans le répertoire de TP courant.
 QEMU va alors démarrer une VM équipée d'un processeur x86 32 bits et de 128MB
 de RAM. Au lancement, le terminal courant va être utilisé par le mode monitor
 de QEMU et va afficher des messages de logs. Pour quitter (et stopper la VM),
-utiliser la séquence  `\<ctrl-a\> \<x\>`.
+utiliser la séquence  `ctrl-a x`.
 
 Pour accéder au "monitor" de QEMU, utiliser la séquence `\<ctrl-a\>` 
 puis `\<c\>` puis `\<enter\>`. Cela va afficher :
