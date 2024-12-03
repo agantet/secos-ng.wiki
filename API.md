@@ -160,8 +160,8 @@ Fichiers source :
 |`force_interrupts_off()`| CLI |
 |`halt()`| CLI + HLT |
 |`is_interrupts_enabled()`| Retourne non nul si le flag IF de EFLAGS est à 1, nul sinon |
-|`disable_interrupts(flags)`| Sauvegarde la valeur du registre EFLAGS dans la variable `flags` avant d'exécuter STI |
-|`enable_interrupts(flags)`| Sauvegarde la valeur du registre EFLAGS dans la variable `flags` avant d'exécuter CLI |
+|`disable_interrupts(flags)`| Sauvegarde la valeur du registre EFLAGS dans la variable `flags` avant d'exécuter CLI |
+|`enable_interrupts(flags)`| Sauvegarde la valeur du registre EFLAGS dans la variable `flags` avant d'exécuter STI |
 |`restore_interrupts(flags)`| Recharge le registre EFLAGS avec la valeur `flags` |
 |`get_idtr(aLocation)`| Sauvegarde la valeur du registre IDTR dans la variable `aLocation` (mémoire) |
 |`set_idtr(val)`| Charge le registre IDTR avec la valeur `val`|
